@@ -1,12 +1,13 @@
 package com.bittecsoluciones.Inventario.service;
 
-import com.bittecsoluciones.Inventario.entity.Categoria;
+import com.bittecsoluciones.Inventario.dto.CategoriaRequestDTO;
+import com.bittecsoluciones.Inventario.dto.CategoriaResponseDTO;
 import java.util.List;
 
 public interface CategoriaService {
-    Categoria guardar(Categoria categoria);
-    List<Categoria> listarPorEmpresa(Long empresaId);
-    List<Categoria> listarPadresPorEmpresa(Long empresaId);
-    Categoria obtenerPorId(Long id);
+    CategoriaResponseDTO guardar(CategoriaRequestDTO categoriaDTO);
+    List<CategoriaResponseDTO> listarPorEmpresa(Long empresaId);
+    List<CategoriaResponseDTO> listarPadresPorEmpresa(Long empresaId);
+    CategoriaResponseDTO obtenerPorId(Long id);
     void eliminar(Long id);
 }

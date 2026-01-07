@@ -8,4 +8,5 @@ import java.util.List;
 public interface CategoriaRepository extends JpaRepository<Categoria, Long> {
     List<Categoria> findByEmpresaIdAndActivoTrue(Long empresaId);
     List<Categoria> findByCategoriaPadreIsNullAndEmpresaId(Long empresaId);
+    List<Categoria> findByCategoriaPadreId(Long padreId);
 }

@@ -1,6 +1,7 @@
 package com.bittecsoluciones.Inventario.controller;
 
-import com.bittecsoluciones.Inventario.entity.Producto;
+import com.bittecsoluciones.Inventario.dto.ProductoRequestDTO;
+import com.bittecsoluciones.Inventario.dto.ProductoResponseDTO;
 import com.bittecsoluciones.Inventario.service.ProductoService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -21,26 +22,38 @@ public class ProductoController {
 
     @PostMapping
     @Operation(summary = "Crear un nuevo producto")
-    public ResponseEntity<Producto> crear(@RequestBody Producto producto) {
-        return new ResponseEntity<>(productoService.guardar(producto), HttpStatus.CREATED);
+    public ResponseEntity<ProductoResponseDTO> crear(@RequestBody ProductoRequestDTO productoDTO) {
+        return new ResponseEntity<>(productoService.guardar(productoDTO), HttpStatus.CREATED);
     }
 
     @GetMapping("/empresa/{empresaId}")
     @Operation(summary = "Listar todos los productos de una empresa")
-    public ResponseEntity<List<Producto>> listarPorEmpresa(@PathVariable Long empresaId) {
+    public ResponseEntity<List<ProductoResponseDTO>> listarPorEmpresa(@PathVariable Long empresaId) {
         return ResponseEntity.ok(productoService.listarPorEmpresa(empresaId));
+    }
+
+    @GetMapping("/categoria/{categoriaId}")
+    @Operation(summary = "Listar productos por categoría")
+    public ResponseEntity<List<ProductoResponseDTO>> listarPorCategoria(@PathVariable Long categoriaId) {
+        return ResponseEntity.ok(productoService.listarPorCategoria(categoriaId));
     }
 
     @GetMapping("/{id}")
     @Operation(summary = "Obtener un producto por ID")
-    public ResponseEntity<Producto> obtenerPorId(@PathVariable Long id) {
+    public ResponseEntity<ProductoResponseDTO> obtenerPorId(@PathVariable Long id) {
         return ResponseEntity.ok(productoService.obtenerPorId(id));
+    }
+
+    @GetMapping("/empresa/{empresaId}/codigo/{codigo}")
+    @Operation(summary = "Obtener un producto por código interno")
+    public ResponseEntity<ProductoResponseDTO> obtenerPorCodigo(@PathVariable Long empresaId, @PathVariable String codigo) {
+        return ResponseEntity.ok(productoService.obtenerPorCodigoInterno(empresaId, codigo));
     }
 
     @PutMapping("/{id}")
     @Operation(summary = "Actualizar los datos de un producto")
-    public ResponseEntity<Producto> actualizar(@PathVariable Long id, @RequestBody Producto producto) {
-        return ResponseEntity.ok(productoService.actualizar(id, producto));
+    public ResponseEntity<ProductoResponseDTO> actualizar(@PathVariable Long id, @RequestBody ProductoRequestDTO productoDTO) {
+        return ResponseEntity.ok(productoService.actualizar(id, productoDTO));
     }
 
     @DeleteMapping("/{id}")

@@ -9,4 +9,6 @@ import java.util.Optional;
 public interface ProductoRepository extends JpaRepository<Producto, Long> {
     List<Producto> findByEmpresaId(Long empresaId);
     Optional<Producto> findByEmpresaIdAndCodigoInterno(Long empresaId, String codigoInterno);
+    List<Producto> findByCategoriaId(Long categoriaId);
+    List<Producto> findByCategoriaIdIn(List<Long> categoriaIds);
 }
